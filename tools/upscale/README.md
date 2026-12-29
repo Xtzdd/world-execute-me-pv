@@ -51,6 +51,7 @@ bash tools/upscale/upscale4k.sh -i in.mp4 -o out.mp4 --tile 128 --jobs 1:2:2
 | `--tile` | 256 | ncnn 分块（显存不足调 128） |
 | `--jobs` | `2:4:4` | load:proc:save 线程 |
 | `--keep` | 关 | 保留 `_work/` 临时帧 |
+| `--resume` | 关 | **续跑**：沿用 `_work/<输入>_<输出>/` 里已完成的批与 `state.txt`，从断点继续；中途 Ctrl+C / 断电 / 休眠后，重跑同一条命令并加 `--resume` 即可。不加则清空 `_work` 从头开始 |
 
 输出：`3840×2160 @ 60fps` H.264 High（yuv420p，CRF 由 `--crf` 定）；音轨来自输入的同一时间区间（AAC 256k；输入没有音轨时输出也无音轨）。脚本结束后打印总帧数/时长；失败时保留 `_work/…` 供排查（`--keep` 仅在成功时也保留）。
 
@@ -61,6 +62,16 @@ bash tools/upscale/upscale4k.sh -i in.mp4 -o out.mp4 --tile 128 --jobs 1:2:2
 - 推算：14,031 帧（3:53.85 @60fps）≈ **3.3–3.5 小时**（`--preset medium` 约 3 小时）；峰值显存约 1.6 GB（tile 256）。
 - 磁盘：`--chunk 600` 峰值约 8 GB，`--chunk 450` 约 6 GB；4K 成品约 1.3–1.6 GB。
 - 画质：文字、纸纹、网点、套印错位保留良好，无明显“油画化”或变形；对极小字（HUD 12px 级）与细网点属于重建，放大后会比原生 4K 更“硬”。若要原生 4K 需按 2× 坐标重排并重新出 4K 底图，是另一条路。
+
+## 3.1 中途停止与续跑（`--resume`）
+
+长任务（整片 3–3.5 小时）可以随时停：
+
+- 每完成一批（`--chunk` 帧，默认 600 ≈ 10s，`--chunk 300` ≈ 5s）就落盘 `_work/<BASE>/part_NNN.mp4`，并把 `批号 结束时刻 帧数 文件名` 追加到 `_work/<BASE>/state.txt`，然后才开始下一批。
+- **停止**：直接 Ctrl+C（或关闭终端 / 让机器休眠）。当前正在跑的那一批会丢，最多损失一批（默认约 5–8 分钟）；已完成批与 `state.txt` 都在磁盘上。停止后若仍看到 `realesrgan-ncnn-vulkan.exe` / `ffmpeg.exe` 残留，可在任务管理器结束。
+- **续跑**：原命令加 `--resume` 再跑一次。脚本读 `state.txt`，打印 `▶ 续跑：已完成 N 批 / M 帧，从 t=×s 继续`，只处理剩余区间；最后把所有 `part_NNN.mp4` 一起拼接并合回音轨，结果与一次跑完一致。
+- 注意：`--from / --to / --chunk / 输出名` 要与首次一致（工作目录由「输入名_输出名」决定）；**不加 `--resume` 会清空 `_work` 重新开始**。全部成功后 `_work` 自动清理（`--keep` 除外）。
+- 实测（12-29，climax 片段 1.5s / 3 批 × 30 帧）：完成 2 批后强杀进程，`state.txt` 完好；重跑加 `--resume` 从 t=1.0s 续跑第 3 批，产出 90 帧 / 1.5s 的 3840×2160 mp4（含音轨）。
 
 ## 4. 故障排查
 
@@ -73,3 +84,4 @@ bash tools/upscale/upscale4k.sh -i in.mp4 -o out.mp4 --tile 128 --jobs 1:2:2
 | 磁盘不足 | `--chunk 300`（峰值约 4 GB），并确保剩余 ≥ 10 GB |
 | 音画不同步 / 想去掉音轨 | 脚本按 `--from` 从输入同点取音轨并 `-shortest`；不需要音轨时对输出再 `-an -c:v copy` 重封 |
 | 核验帧数 | `ffmpeg -i out.mp4` 看 Duration；正常为 `(T−S)` 秒，误差 1 帧内 |
+| 中断后想接着跑 | 同一条命令加 `--resume`；见 §3.1 |
