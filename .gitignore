@@ -1,0 +1,25 @@
+# ── 依赖与构建产物 ──
+node_modules/
+out/
+assets/seq/
+tools/upscale/realesrgan/
+tools/upscale/_work/
+
+# ── 版权音乐（原曲 Mili《world.execute(me);》不在本仓库；禁止提交）──
+song.mp3
+song.wav
+song.m4a
+song.flac
+*.mp3
+*.wav
+*.pcm
+*.m4a
+*.flac
+
+# ── 本地工具 / 运行残留 ──
+.workbuddy/
+NVIDIA Corporation/
+*.miora
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05070b}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { drawWhale, whaleSilhouette } from './src/whale2.js';
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080;
+function draw() {
+  ctx.fillStyle = '#F2EDE1'; ctx.fillRect(0, 0, W, H);
+  // 主像（对照 W-01A）
+  drawWhale(ctx, 530, 400, 1.45, 0.3, { blink: 0, mouth: 0.06, spout: 0, bob: 0 });
+  // 反白（蓝底，对照 W-04B）
+  ctx.fillStyle = '#3F5CFF'; ctx.fillRect(1070, 60, 790, 470);
+  drawWhale(ctx, 1465, 295, 1.12, 0.3, { inv: true, blink: 0, mouth: 0.08, spout: 0.35, bob: 0 });
+  // 下排：闭眼笑唱歌 / 张嘴唱歌+喷水 / 半闭 / 剪影
+  drawWhale(ctx, 190, 856, 0.50, 0.3, { blink: 1, mouth: 0.52, bob: 0 });
+  drawWhale(ctx, 480, 856, 0.50, 0.3, { blink: 0, mouth: 0.78, spout: 0.8, bob: 0 });
+  drawWhale(ctx, 770, 856, 0.50, 0.3, { blink: 0.4, bob: 0 });
+  whaleSilhouette(ctx, 1050, 856, 0.50, 0, '#3F5CFF');
+  whaleSilhouette(ctx, 1340, 856, 0.50, 0, '#0A0C12');
+  ctx.fillStyle = '#3F5CFF'; ctx.fillRect(1540, 700, 340, 320);
+  drawWhale(ctx, 1710, 850, 0.46, 0.3, { inv: true, blink: 1, mouth: 0.2, bob: 0 });
+  window.__ready = true;
+}
+window.prepare = () => {};
+window.renderFrame = () => draw();
+draw();
+</script>
+</body></html>

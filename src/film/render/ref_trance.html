@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05070b}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// 干净的 S24 旋涡参考图（无字、无 HUD、无影子角色），公式取自 shots_code.js S24，供生成 IM-23 时作风格/配色参考
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+function draw() {
+  const t = 101.30, t0 = 98.93, u = t - t0;
+  ctx.fillStyle = '#05070b'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(960, 520, 60, 960, 520, 980);
+  g.addColorStop(0, '#1B3488'); g.addColorStop(0.5, '#0B1A4C'); g.addColorStop(1, '#050A1C');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const zoomK = 1 + 0.10 * Math.pow(clamp(u / 4.0, 0, 1), 3);
+  const sway = Math.sin(t * Math.PI * 2 * 0.9) * 22;
+  ctx.save(); ctx.translate(960 + sway, 540); ctx.rotate(Math.sin(t * 1.7) * 0.05 + u * 0.03); ctx.scale(zoomK, zoomK); ctx.translate(-960, -540);
+  // 中心光核
+  const cg = ctx.createRadialGradient(960, 520, 0, 960, 520, 240);
+  cg.addColorStop(0, 'rgba(165,195,255,.75)'); cg.addColorStop(0.35, 'rgba(140,175,255,.34)'); cg.addColorStop(1, 'rgba(140,175,255,0)');
+  ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(960, 520, 250, 0, 6.3); ctx.fill();
+  // 螺旋臂（7 条，蓝 / 暖交替）
+  ctx.save(); ctx.translate(960, 520);
+  for (let arm = 0; arm < 7; arm++) {
+    ctx.save(); ctx.rotate(t * (0.5 + u * 0.10) + arm / 7 * 6.283);
+    ctx.strokeStyle = hexA(arm % 2 ? '#8FB0FF' : '#FFC9A8', 0.34 + 0.12 * Math.sin(t * 2 + arm));
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let i = 0; i < 90; i++) { const a = i * 0.105, r = 20 + i * (6.0 + u * 1.1); const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+  // 同心虚线环（交替顺逆）
+  for (let k = 0; k < 5; k++) {
+    ctx.save(); ctx.translate(960, 520); ctx.rotate((k % 2 ? -1 : 1) * t * (0.3 + k * 0.06));
+    ctx.strokeStyle = hexA('#B7CCFF', 0.24); ctx.lineWidth = 2.5; ctx.setLineDash([18, 22]); ctx.lineDashOffset = k * 9;
+    ctx.beginPath(); ctx.arc(0, 0, 150 + k * 86 + Math.sin(t * 3 + k) * 10, 0, 6.3); ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+  // 少量星点与纸屑（靛蓝 / 青 / 淡粉）
+  const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  for (let i = 0; i < 46; i++) {
+    const a = rnd(i) * 6.283, r = 180 + rnd(i + 50) * 560, px = 960 + Math.cos(a) * r * 1.05, py = 520 + Math.sin(a) * r * 0.86;
+    const col = i % 3 === 0 ? '#BFE6FF' : (i % 3 === 1 ? '#FFD3E2' : '#F2EDE1');
+    ctx.save(); ctx.globalAlpha = 0.25 + rnd(i + 9) * 0.45; ctx.fillStyle = col;
+    if (i % 4 === 0) { ctx.translate(px, py); ctx.rotate(rnd(i + 3) * 3); ctx.fillRect(-7, -2.5, 14, 5); }
+    else { ctx.beginPath(); ctx.arc(px, py, 1.6 + rnd(i + 7) * 2.2, 0, 6.3); ctx.fill(); }
+    ctx.restore();
+  }
+}
+window.__ready = true;
+window.prepare = () => {};
+window.renderFrame = () => { draw(); };
+</script></body></html>

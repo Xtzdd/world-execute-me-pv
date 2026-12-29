@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05070b}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// 角色一致性总览：同一只鲸（W-01A 重画版，render/src/whale2.js）在片中由代码生成的全部形态
+import { F, COL, rr, hexA, tracked, paper, heart, heartPath, whaleDots } from './src/core.js';
+import { drawWhale, whaleSilhouette } from './src/whale2.js';
+
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080;
+
+function draw() {
+  paper(ctx);
+  // ── 标题
+  ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = F.mono(22, 700); ctx.fillStyle = COL.blue; tracked(ctx, 'ONE WHALE — TWELVE APPEARANCES', 60, 62, 3.4, 'left');
+  ctx.font = F.cjk(52, 800); ctx.fillStyle = COL.ink; ctx.fillText('一只鲸，十二种活法', 58, 124);
+  ctx.font = F.mono(21, 400); ctx.fillStyle = hexA(COL.ink, 0.62);
+  ctx.fillText('全片 + 高潮段里所有「代码绘制」的蓝鲸，统一为同一角色 W-01A：不同姿态 / 配色 / 技法，仍是同一只鲸', 600, 112);
+  ctx.fillStyle = COL.ember; rr(ctx, 60, 146, 1800, 2.5, 1); ctx.fill();
+  ctx.restore();
+
+  const PX = 60, PY = 172, PW = 435, PH = 274, GX = 20, GY = 22;
+  const cells = [
+    ['标准 3/4', '标准 · 睁眼'],
+    ['闭眼 · 睡着', '闭眼 · 睡着'],
+    ['张嘴 · 唱歌', '张嘴 · 唱歌'],
+    ['单眼 · 眨眼', '单眼 · 眨眼'],
+    ['反白 · RUN 页', '反白 · RUN 蓝页'],
+    ['单色剪影', '单色剪影 · 影子'],
+    ['点阵 · 几何印样', '点阵 · 几何印样'],
+    ['蓝图 · 工程图', '蓝图 · 工程图'],
+    ['印张 · 海报版', '印张 · 海报版'],
+    ['玻璃球 · 迷你版', '玻璃球 · 迷你版'],
+    ['心形里的小鲸', '心形里 · 结局'],
+    ['徽章 · 印章', '徽章 · 印章'],
+  ];
+
+  for (let i = 0; i < cells.length; i++) {
+    const col = i % 4, row = (i / 4) | 0;
+    const x0 = PX + col * (PW + GX), y0 = PY + row * (PH + GY);
+    const cx = x0 + PW / 2, cy = y0 + PH / 2;
+    ctx.save();
+    // 面板底
+    ctx.beginPath(); ctx.rect(x0, y0, PW, PH); ctx.clip();
+    const idx = i + 1;
+
+    if (idx === 1) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      drawWhale(ctx, cx, cy + 4, 0.44, 0.4, { blink: 0, mouth: 0.06, spout: 0, bob: 0 });
+    } else if (idx === 2) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      drawWhale(ctx, cx, cy + 4, 0.44, 0.4, { blink: 1, mouth: 0.02, spout: 0, bob: 0 });
+    } else if (idx === 3) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      drawWhale(ctx, cx, cy + 16, 0.40, 0.4, { blink: 0, mouth: 0.78, spout: 0.75, bob: 0 });
+    } else if (idx === 4) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      drawWhale(ctx, cx, cy + 4, 0.44, 0.4, { blink: 0, wink: 1, mouth: 0.2, spout: 0, bob: 0 });
+    } else if (idx === 5) {
+      ctx.fillStyle = '#3F5CFF'; ctx.fillRect(x0, y0, PW, PH);
+      // 少量 RUN 页装饰
+      ctx.fillStyle = 'rgba(242,237,225,.85)'; for (let k = 0; k < 3; k++) { rr(ctx, x0 + 30, y0 + 66 + k * 18, 120 - k * 24, 6, 3); ctx.fill(); }
+      drawWhale(ctx, cx + 16, cy + 4, 0.42, 0.4, { inv: true, blink: 0, mouth: 0.12, spout: 0.35, bob: 0, tailRot: 0.06 });
+    } else if (idx === 6) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      whaleSilhouette(ctx, cx - 52, cy - 2, 0.36, 0, COL.blue);
+      whaleSilhouette(ctx, cx + 122, cy + 54, 0.20, -0.18, COL.ink);
+      whaleSilhouette(ctx, cx - 142, cy + 62, 0.14, 0.22, hexA(COL.blue, 0.55));
+    } else if (idx === 7) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      const pts = whaleDots(16), s = 0.64;
+      for (let k = 0; k < pts.length; k++) {
+        const [lx, ly] = pts[k];
+        const tw = 0.86 + 0.14 * Math.sin(k * 1.3 + 0.6);
+        ctx.fillStyle = hexA(COL.blue, tw); ctx.beginPath(); ctx.arc(cx + lx * s, cy + 2 + ly * s, 3.05 * (0.86 + 0.14 * Math.sin(k * 2.1)), 0, 6.3); ctx.fill();
+      }
+    } else if (idx === 8) {
+      ctx.fillStyle = '#D8E2F7'; ctx.fillRect(x0, y0, PW, PH);
+      // 蓝图网格
+      ctx.strokeStyle = 'rgba(63,92,255,.16)'; ctx.lineWidth = 1;
+      ctx.beginPath(); for (let gx = x0; gx <= x0 + PW; gx += 29) { ctx.moveTo(gx + 0.5, y0); ctx.lineTo(gx + 0.5, y0 + PH); } for (let gy = y0; gy <= y0 + PH; gy += 29) { ctx.moveTo(x0, gy + 0.5); ctx.lineTo(x0 + PW, gy + 0.5); } ctx.stroke();
+      const CY = cy + 2, HH = 182 * 0.36, HW = 292.3 * 0.36;
+      ctx.strokeStyle = hexA(COL.blue, 0.62); ctx.lineWidth = 1.8; ctx.setLineDash([8, 9]);
+      ctx.beginPath(); ctx.arc(cx, CY, 132, 0, 6.3); ctx.stroke();
+      ctx.strokeStyle = hexA('#14245C', 0.4); ctx.setLineDash([3, 8]); ctx.beginPath(); ctx.arc(cx, CY, 152, 0, 6.3); ctx.stroke();
+      ctx.setLineDash([]);
+      // 中心线
+      ctx.strokeStyle = hexA(COL.blue, 0.5); ctx.lineWidth = 1.5; ctx.setLineDash([16, 6, 4, 6]);
+      ctx.beginPath(); ctx.moveTo(cx - 190, CY + 0.5); ctx.lineTo(cx + 190, CY + 0.5); ctx.moveTo(cx + 0.5, CY - 122); ctx.lineTo(cx + 0.5, CY + 122); ctx.stroke(); ctx.setLineDash([]);
+      drawWhale(ctx, cx, CY, 0.36, 0.4, { blink: 0, mouth: 0.05, spout: 0.45, bob: 0 });
+      // 外接虚线框
+      ctx.strokeStyle = hexA('#14245C', 0.8); ctx.lineWidth = 2; ctx.setLineDash([10, 7]);
+      ctx.strokeRect(cx - HW, CY - HH, HW * 2, HH * 2); ctx.setLineDash([]);
+      // 尺寸线
+      ctx.strokeStyle = '#14245C'; ctx.fillStyle = '#14245C'; ctx.lineWidth = 2;
+      const dy = CY + HH + 24;
+      ctx.beginPath(); ctx.moveTo(cx - HW, CY + HH + 4); ctx.lineTo(cx - HW, dy + 8); ctx.moveTo(cx + HW, CY + HH + 4); ctx.lineTo(cx + HW, dy + 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - HW, dy); ctx.lineTo(cx + HW, dy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - HW, dy); ctx.lineTo(cx - HW + 11, dy - 5); ctx.lineTo(cx - HW + 11, dy + 5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx + HW, dy); ctx.lineTo(cx + HW - 11, dy - 5); ctx.lineTo(cx + HW - 11, dy + 5); ctx.closePath(); ctx.fill();
+      ctx.font = F.mono(16, 700); ctx.textAlign = 'center'; ctx.fillText('L = 1.000 × 10⁹', cx, dy + 20);
+      const dxl = cx - HW - 20;
+      ctx.beginPath(); ctx.moveTo(cx - HW - 4, CY - HH); ctx.lineTo(dxl - 6, CY - HH); ctx.moveTo(cx - HW - 4, CY + HH); ctx.lineTo(dxl - 6, CY + HH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(dxl, CY - HH); ctx.lineTo(dxl, CY + HH); ctx.stroke();
+      ctx.save(); ctx.translate(dxl - 8, CY); ctx.rotate(-Math.PI / 2); ctx.font = F.mono(15, 700); ctx.fillText('H = 352 mm', 0, 0); ctx.restore();
+      ctx.textAlign = 'left';
+    } else if (idx === 9) {
+      ctx.fillStyle = '#F2EDE1'; ctx.fillRect(x0, y0, PW, PH);
+      // 蓝日
+      ctx.fillStyle = COL.blue; ctx.beginPath(); ctx.arc(cx - 6, cy + 2, 96, 0, 6.3); ctx.fill();
+      // 半调网点（日轮下缘）
+      ctx.fillStyle = 'rgba(242,237,225,.85)';
+      for (let gy = 0; gy < 5; gy++) for (let gx = 0; gx < 22; gx++) { const dx = (gx - 10.5) * 9 + (gy % 2) * 4.5; const px = cx - 6 + dx, py = cy + 18 + gy * 9; if ((px - (cx - 6)) ** 2 + ((py - (cy + 2)) / 1.0) ** 2 < (96 - gy * 3) ** 2) { ctx.beginPath(); ctx.arc(px, py, 1.6 + gy * 0.35, 0, 6.3); ctx.fill(); } }
+      // 海面切割条
+      drawWhale(ctx, cx + 2, cy + 22, 0.30, 0.4, { blink: 0, mouth: 0.05, spout: 0.5, bob: 0 });
+      ctx.fillStyle = '#F2EDE1';
+      rr(ctx, cx + 2 - 132, cy + 56, 264, 6, 3); ctx.fill(); rr(ctx, cx + 2 - 112, cy + 66, 224, 5, 2.5); ctx.fill(); rr(ctx, cx + 2 - 88, cy + 75, 176, 4.5, 2.2); ctx.fill();
+      ctx.strokeStyle = hexA(COL.blue, 0.6); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx - 130, cy + 63); ctx.lineTo(cx + 134, cy + 63); ctx.moveTo(cx - 110, cy + 72); ctx.lineTo(cx + 114, cy + 72); ctx.stroke();
+      // 橙色小印章
+      ctx.save(); ctx.translate(x0 + PW - 56, y0 + 36); ctx.rotate(-0.1); ctx.strokeStyle = COL.ember; ctx.lineWidth = 2.5; rr(ctx, -38, -12, 76, 24, 3); ctx.stroke(); ctx.font = F.mono(10, 700); ctx.fillStyle = COL.ember; ctx.textAlign = 'center'; ctx.fillText('APPROVED', 0, 3.5); ctx.restore(); ctx.textAlign = 'left';
+    } else if (idx === 10) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      const bx = cx, by = cy - 2;
+      ctx.fillStyle = 'rgba(58,46,34,.9)'; ctx.beginPath(); ctx.ellipse(bx, by + 84, 92, 11, 0, 0, 6.3); ctx.fill();
+      ctx.fillStyle = '#0E1A4A'; ctx.beginPath(); ctx.arc(bx, by - 6, 78, 0, 6.3); ctx.fill();
+      ctx.strokeStyle = COL.blue; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.arc(bx, by - 6, 80, 0, 6.3); ctx.stroke();
+      ctx.fillStyle = '#F2EDE1'; ctx.beginPath(); ctx.arc(bx + 24, by - 40, 13, 0, 6.3); ctx.fill();
+      whaleSilhouette(ctx, bx - 2, by + 6, 0.185, 0, '#8FB0FF');
+      ctx.fillStyle = COL.ink; ctx.beginPath(); ctx.arc(bx - 2 + 87 * 1.12 * 0.185, by + 5, 4.3, 0, 6.3); ctx.fill();
+      ctx.strokeStyle = COL.ember; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(bx, by - 6, 100, 27, -0.25, 0, 6.3); ctx.stroke();
+    } else if (idx === 11) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      heartPath(ctx, cx, cy + 2, 78); ctx.fillStyle = 'rgba(255,127,163,.20)'; ctx.fill();
+      heartPath(ctx, cx, cy + 2, 78); ctx.strokeStyle = '#FF7FA3'; ctx.lineWidth = 11; ctx.stroke();
+      drawWhale(ctx, cx, cy + 44, 0.24, 0.4, { blink: 0, mouth: 0.1, spout: 0, bob: 0 });
+      heart(ctx, cx - 98, cy - 44, 9, '#FF7FA3', 0.9, 0.2); heart(ctx, cx + 102, cy - 30, 11, '#FF7FA3', 0.9, -0.15); heart(ctx, cx + 80, cy + 48, 7, '#FF7FA3', 0.8, 0.3);
+    } else if (idx === 12) {
+      ctx.fillStyle = '#FBF8F1'; ctx.fillRect(x0, y0, PW, PH);
+      // 徽章：双圈 + 小鲸
+      ctx.strokeStyle = COL.blue; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(cx, cy, 92, 0, 6.3); ctx.stroke();
+      ctx.strokeStyle = hexA(COL.blue, 0.7); ctx.lineWidth = 2.2; ctx.setLineDash([7, 7]); ctx.beginPath(); ctx.arc(cx, cy, 79, 0, 6.3); ctx.stroke(); ctx.setLineDash([]);
+      whaleSilhouette(ctx, cx, cy + 3, 0.21, 0, COL.blue);
+      ctx.fillStyle = '#FBF8F1'; ctx.beginPath(); ctx.arc(cx + 87 * 1.12 * 0.21, cy + 2, 5.2, 0, 6.3); ctx.fill();
+      ctx.fillStyle = COL.ink; ctx.beginPath(); ctx.arc(cx + 87 * 1.12 * 0.21, cy + 2, 3.4, 0, 6.3); ctx.fill();
+    }
+
+    // 标签 chip（左上）
+    const label = cells[i][1];
+    ctx.font = F.cjk(21, 700); const tw = ctx.measureText(label).width; const chW = tw + 58;
+    ctx.fillStyle = 'rgba(250,247,240,.92)'; rr(ctx, x0 + 10, y0 + 10, chW, 34, 17); ctx.fill();
+    ctx.strokeStyle = hexA(COL.ink, 0.28); ctx.lineWidth = 1.5; rr(ctx, x0 + 10, y0 + 10, chW, 34, 17); ctx.stroke();
+    ctx.fillStyle = COL.ember; ctx.beginPath(); ctx.arc(x0 + 29, y0 + 27, 13, 0, 6.3); ctx.fill();
+    ctx.font = F.mono(14, 700); ctx.fillStyle = '#FBF8F1'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(idx).padStart(2, '0'), x0 + 29, y0 + 28);
+    ctx.font = F.cjk(21, 700); ctx.fillStyle = COL.ink; ctx.textAlign = 'left'; ctx.fillText(label, x0 + 50, y0 + 28.5);
+    ctx.textBaseline = 'alphabetic';
+    ctx.restore();
+
+    // 面板描边
+    ctx.strokeStyle = hexA(COL.ink, 0.55); ctx.lineWidth = 2; ctx.strokeRect(x0 + 0.5, y0 + 0.5, PW - 1, PH - 1);
+  }
+
+  window.__ready = true;
+}
+window.prepare = () => {};
+window.renderFrame = () => { ctx.save(); draw(); ctx.restore(); };
+draw();
+</script>
+</body></html>

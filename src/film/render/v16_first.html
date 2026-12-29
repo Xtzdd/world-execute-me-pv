@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05070b}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// V16 首帧（干净版，无 HUD / 无字幕）：S36 再执行压印机压杆即将落下的瞬间
+import { W, H, COL, F, paper, rr } from './src/core.js';
+const ctx = document.getElementById('c').getContext('2d');
+function draw() {
+  paper(ctx);
+  // 顶部小标
+  ctx.save(); ctx.font = F.mono(24, 700); ctx.fillStyle = COL.blue; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const s = 'RE-RUN — CALM'; let x = 96;
+  for (const ch of s) { ctx.fillText(ch, x, 150); x += ctx.measureText(ch).width + 7; }
+  ctx.restore();
+  // 压杆（黑柱 + 黑横梁）
+  const py = 360;
+  ctx.fillStyle = COL.ink; ctx.fillRect(880, py - 900, 160, 900);
+  ctx.fillStyle = COL.ink; rr(ctx, 620, py - 46, 680, 92, 10); ctx.fill();
+  ctx.fillStyle = COL.paper; ctx.font = F.disp(38, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('I WILL RUN THE EXECUTION', 960, py - 4);
+  // 纸面淡网格
+  ctx.save(); ctx.strokeStyle = 'rgba(10,12,18,.06)'; ctx.lineWidth = 1.5;
+  for (let gx = 120; gx < W; gx += 80) { ctx.beginPath(); ctx.moveTo(gx, 520); ctx.lineTo(gx, 980); ctx.stroke(); }
+  for (let gy = 560; gy < 1000; gy += 80) { ctx.beginPath(); ctx.moveTo(100, gy); ctx.lineTo(1820, gy); ctx.stroke(); }
+  ctx.restore();
+}
+window.__ready = true; window.prepare = () => {}; window.renderFrame = () => draw();
+draw();
+</script></body></html>

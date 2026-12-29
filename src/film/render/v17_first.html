@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05070b}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// V17 首帧（干净版，无字无 HUD）：奶油纸上的玫瑰粉墨晕、花瓣与金粉（中央留白给卡片压字）
+import { W, H, COL, paper } from './src/core.js';
+const ctx = document.getElementById('c').getContext('2d');
+const hash1 = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function petal(x, y, len, rot, col, a) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = a;
+  ctx.fillStyle = col; ctx.shadowColor = 'rgba(209,70,122,.25)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+  ctx.beginPath(); ctx.moveTo(0, len);
+  ctx.bezierCurveTo(-len * 0.72, len * 0.45, -len * 0.62, -len * 0.55, 0, -len);
+  ctx.bezierCurveTo(len * 0.62, -len * 0.55, len * 0.72, len * 0.45, 0, len);
+  ctx.closePath(); ctx.fill();
+  // 花瓣中脉
+  ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(209,70,122,.35)'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(0, len * 0.82); ctx.quadraticCurveTo(len * 0.08, 0, 0, -len * 0.82); ctx.stroke();
+  ctx.restore();
+}
+function draw() {
+  paper(ctx);
+  // 四角与边缘的粉墨晕
+  const blooms = [[120, 90, 400], [1820, 140, 430], [1760, 1020, 460], [120, 1010, 420], [960, 20, 360], [1020, 1070, 380]];
+  blooms.forEach(([bx, by, br], j) => {
+    for (let k = 0; k < 5; k++) {
+      const ox = (hash1(j * 9.1 + k * 3.3) - 0.5) * br * 0.55, oy = (hash1(j * 5.3 + k * 7.7) - 0.5) * br * 0.50, rr0 = br * (0.42 + 0.28 * hash1(j + k * 2.1));
+      const g = ctx.createRadialGradient(bx + ox, by + oy, 0, bx + ox, by + oy, rr0);
+      const c = k % 3 === 0 ? '224,68,122' : (k % 3 === 1 ? '255,127,163' : '255,194,209');
+      g.addColorStop(0, `rgba(${c},${0.26 - j * 0.015})`); g.addColorStop(0.55, `rgba(${c},.10)`); g.addColorStop(1, `rgba(${c},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx + ox, by + oy, rr0, 0, 6.3); ctx.fill();
+    }
+  });
+  // 花瓣（多在边缘；中央只留少量）
+  const petalCols = ['#FF8FAB', '#FFA9C0', '#F06A8E', '#FFC2D1', '#E8567F'];
+  for (let i = 0; i < 34; i++) {
+    let px = hash1(i * 3.7 + 1.1) * W, py = hash1(i * 5.1 + 2.9) * H;
+    const inCenter = px > 420 && px < 1500 && py > 180 && py < 900;
+    if (inCenter && i % 4 !== 0) { px = (px < 960) ? 80 + hash1(i) * 280 : 1560 + hash1(i) * 280; }
+    const len = 20 + hash1(i * 1.9 + 4.1) * 30;
+    petal(px, py, len, hash1(i * 7.3 + 5.5) * 6.283, petalCols[i % petalCols.length], 0.78 + 0.2 * hash1(i));
+  }
+  // 金粉
+  for (let i = 0; i < 170; i++) {
+    const px = hash1(i * 2.1 + 0.7) * W, py = hash1(i * 4.7 + 3.1) * H, rr0 = 1.2 + hash1(i * 6.1) * 2.8;
+    ctx.globalAlpha = 0.35 + 0.55 * hash1(i * 3.3);
+    ctx.fillStyle = i % 4 === 0 ? '#D9A441' : '#F2C86A'; ctx.beginPath(); ctx.arc(px, py, rr0, 0, 6.3); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // 柔光 bokeh
+  for (let i = 0; i < 9; i++) {
+    const px = 150 + hash1(i * 9.1 + 3.3) * 1620, py = 100 + hash1(i * 3.3 + 8.1) * 880, rr0 = 26 + hash1(i * 7.7) * 50;
+    ctx.globalAlpha = 0.08 + 0.06 * hash1(i); ctx.fillStyle = '#FFF2D8'; ctx.beginPath(); ctx.arc(px, py, rr0, 0, 6.3); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+window.__ready = true; window.prepare = () => {}; window.renderFrame = () => draw();
+draw();
+</script></body></html>

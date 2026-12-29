@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>whale test</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { W, H, COL, rr } from './src/lib.js';
+import { fillPaper, drawGrain } from './src/textures.js';
+import { drawWhale } from './src/whale.js';
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || 'print';
+// 左半：print 大图；右半上：blue；右半下：ink 底
+ctx.fillStyle = COL.ink; ctx.fillRect(0, 0, W, H);
+if (mode === 'print') {
+  ctx.save(); ctx.translate(0, 0); ctx.beginPath(); ctx.rect(0, 0, 1100, H); ctx.clip();
+  fillPaper(ctx, 0, 0, 1100, H);
+  drawWhale(ctx, 520, 560, 1.45, 0.4, { blink: 0, mouth: 0.9, spout: 1 });
+  ctx.restore();
+  // 右侧：蓝底小图
+  ctx.fillStyle = COL.blue; ctx.fillRect(1100, 0, 820, 540);
+  drawWhale(ctx, 1500, 290, 0.62, 1.1, { mode: 'blue', blink: 0, spout: 0.6 });
+  ctx.fillStyle = '#16225C'; ctx.fillRect(1100, 540, 820, 540);
+  drawWhale(ctx, 1500, 830, 0.62, 2.2, { blink: 1, mouth: 0.4, spout: 0.3 });
+} else {
+  fillPaper(ctx, 0, 0, W, H);
+  drawWhale(ctx, 380, 300, 0.55, 0.2, { mode: 'print', spout: 0.5 });
+  drawWhale(ctx, 380, 760, 0.55, 0.6, { mode: 'blue', spout: 0.9 });
+  ctx.fillStyle = COL.ink; ctx.fillRect(760, 0, 1160, H);
+  drawWhale(ctx, 1340, 540, 1.0, 0.9, { mode: 'print', spout: 1, mouth: 0.8 });
+}
+drawGrain(ctx, 3, 1);
+window.renderFrame = () => {};
+window.__ready = true;
+</script>
+</body>
+</html>

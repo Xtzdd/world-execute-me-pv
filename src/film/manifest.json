@@ -1,0 +1,1678 @@
+{
+  "project": "world.execute(me); — PROOF EDITION",
+  "song": {
+    "title": "world.execute(me);",
+    "artist": "Mili",
+    "duration": 211.93,
+    "sections": [
+      {
+        "id": "boot",
+        "name": "BOOT",
+        "t": 0
+      },
+      {
+        "id": "idle",
+        "name": "LOAD",
+        "t": 13.2
+      },
+      {
+        "id": "v1",
+        "name": "SIMULATE",
+        "t": 29.28
+      },
+      {
+        "id": "pre",
+        "name": "SWITCH",
+        "t": 44.04
+      },
+      {
+        "id": "ch1",
+        "name": "IF I CAN",
+        "t": 58.65
+      },
+      {
+        "id": "v2",
+        "name": "OBJECTS",
+        "t": 73.53
+      },
+      {
+        "id": "sw",
+        "name": "ROLE",
+        "t": 88.34
+      },
+      {
+        "id": "ch2",
+        "name": "ISOLATION",
+        "t": 97.32
+      },
+      {
+        "id": "er",
+        "name": "ERASE",
+        "t": 117.5
+      },
+      {
+        "id": "bd",
+        "name": "ARGUMENTS",
+        "t": 134.38
+      },
+      {
+        "id": "ex",
+        "name": "EXECUTION",
+        "t": 147.48
+      },
+      {
+        "id": "af",
+        "name": "AFTER",
+        "t": 161
+      },
+      {
+        "id": "lv",
+        "name": "LO-O-OVE",
+        "t": 176.96
+      },
+      {
+        "id": "ot",
+        "name": "IDLE",
+        "t": 193.46
+      },
+      {
+        "id": "end",
+        "name": "END",
+        "t": 206
+      }
+    ]
+  },
+  "format": {
+    "render": "1920x1080@60fps",
+    "master": "1080p60 H.264",
+    "upscale": "2x → 3840x2160 via Real-ESRGAN animevideov3"
+  },
+  "palette": {
+    "paper": "#F2EDE1",
+    "ink": "#0A0C12",
+    "blue": "#3F5CFF",
+    "ember": "#FF5A2E",
+    "rose": "#FF7FA3",
+    "blush": "#FFC2D1",
+    "plum": "#3A1030",
+    "night": "#0E1A4A",
+    "peach": "#FFB38A"
+  },
+  "images": [
+    {
+      "id": "IM-01",
+      "title": "墨醒（片名底）",
+      "output": "images/out/IM-01_ink_bloom_title.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_ink.jpg"
+      ],
+      "usedAs": "first frame of V-01",
+      "video": "V-01",
+      "use": "S02 片名底图；V-01 首帧"
+    },
+    {
+      "id": "IM-02",
+      "title": "夜里的印刷车间",
+      "output": "images/out/IM-02_press_room.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_nightsea_whale.jpg（只参考色调与颗粒）"
+      ],
+      "usedAs": "first frame of V-02",
+      "video": "V-02",
+      "use": "S03 片名·印厂；V-02 首帧"
+    },
+    {
+      "id": "IM-03",
+      "title": "双墨相融",
+      "output": "images/out/IM-03_two_inks.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_ink.jpg"
+      ],
+      "usedAs": "first frame of V-03",
+      "video": "V-03",
+      "use": "S13「And we can unite / So deeply」；V-03 首帧"
+    },
+    {
+      "id": "IM-04",
+      "title": "玻璃球里的世界",
+      "output": "images/out/IM-04_whale_in_sim.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg",
+        "ref_nightsea_whale.jpg（只参考球内夜海氛围）"
+      ],
+      "usedAs": "first frame of V-04",
+      "video": "V-04",
+      "use": "S14「Give you all the simulations / Be your only satisfaction」；V-04 首帧"
+    },
+    {
+      "id": "IM-05",
+      "title": "被风掀起的纸页",
+      "output": "images/out/IM-05_paper_sheets.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_print_poster.jpg（只参考纸色与网点纸感）"
+      ],
+      "usedAs": "first frame of V-05",
+      "video": "V-05",
+      "use": "S27「You have left ×5」；V-05 首帧"
+    },
+    {
+      "id": "IM-06",
+      "title": "被擦掉一半的小鲸",
+      "output": "images/out/IM-06_erased_whale.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "first frame of V-06",
+      "video": "V-06",
+      "use": "S28「Erase all the pointless fragments」；V-06 首帧"
+    },
+    {
+      "id": "IM-07",
+      "title": "过载的印厂",
+      "output": "images/out/IM-07_press_overload.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [],
+      "usedAs": "first frame of V-07",
+      "video": "V-07",
+      "use": "S31 过载 BUILD；V-07 首帧"
+    },
+    {
+      "id": "IM-08",
+      "title": "烧焦边缘的印张",
+      "output": "images/out/IM-08_scorched_print.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "first frame of V-08",
+      "video": "V-08",
+      "use": "S35「If I can have you back」；V-08 首帧"
+    },
+    {
+      "id": "IM-09",
+      "title": "首尾相接的纸环",
+      "output": "images/out/IM-09_paper_loop.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_print_poster.jpg（只参考蓝白网点纸感）"
+      ],
+      "usedAs": "first frame of V-09",
+      "video": "V-09",
+      "use": "S37「Though we are trapped / We are trapped, ah」；V-09 首帧"
+    },
+    {
+      "id": "IM-10",
+      "title": "粉墨成心",
+      "output": "images/out/IM-10_pink_ink.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_ink.jpg（只参考墨在水中的质感，颜色换粉）"
+      ],
+      "usedAs": "first frame of V-10",
+      "video": "V-10",
+      "use": "S38/S39/S40 情书版底图；V-10 首帧"
+    },
+    {
+      "id": "IM-11",
+      "title": "粉色黄昏海",
+      "output": "images/out/IM-11_pink_ocean.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg",
+        "ref_nightsea_whale.jpg（只参考海面质感与月亮构图）"
+      ],
+      "usedAs": "first frame of V-11",
+      "video": "V-11",
+      "use": "S41「I am trapped / Trapped in lo-o-ove」；V-11 首帧"
+    },
+    {
+      "id": "IM-12",
+      "title": "墙上的成品海报",
+      "output": "images/out/IM-12_final_poster.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "first frame of V-12",
+      "video": "V-12",
+      "use": "S42 版权页 COLOPHON；V-12 首帧"
+    },
+    {
+      "id": "IM-13",
+      "title": "图版 E · 茄子",
+      "output": "images/out/IM-13_eggplant_plate.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_print_poster.jpg（只参考印刷质感与纸色）",
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S17「If I'm an eggplant / nutrients」"
+    },
+    {
+      "id": "IM-14",
+      "title": "图版 F · 番茄",
+      "output": "images/out/IM-14_tomato_plate.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_print_poster.jpg（只参考印刷质感与纸色）",
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S18「If I'm a tomato / antioxidants」"
+    },
+    {
+      "id": "IM-15",
+      "title": "图版 G · 虎斑猫",
+      "output": "images/out/IM-15_tabby_plate.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_print_poster.jpg（只参考印刷质感与纸色）",
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S19「If I'm a tabby cat / purr for your enjoyment」"
+    },
+    {
+      "id": "IM-16",
+      "title": "图版 H · 唯一神",
+      "output": "images/out/IM-16_god_plate.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_nightsea_whale.jpg（鲸的体态与夜海质感）"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S20「If I'm the only God / proof of my existence」；S30「Challenging your God」复用"
+    },
+    {
+      "id": "IM-17",
+      "title": "双联肖像 F / M",
+      "output": "images/out/IM-17_portrait_fm.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg",
+        "ref_print_poster.jpg（版式质感）"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S21「Switch my gender / To F, to M」；S23「To S, to M」"
+    },
+    {
+      "id": "IM-18",
+      "title": "套准的印品",
+      "output": "images/out/IM-18_registered_whale.jpg",
+      "promptFile": "images/TASKBOOK.md",
+      "engine": "banana Pro (no negative prompt)",
+      "aspect": "16:9",
+      "resolution": "4K preferred (min 2K)",
+      "refs": [
+        "ref_mascot.jpg"
+      ],
+      "usedAs": "still",
+      "video": null,
+      "use": "S26「Finally be completion」"
+    }
+  ],
+  "videos": [
+    {
+      "id": "V-01",
+      "title": "墨醒（片名）",
+      "folder": "videos/V01_ink_bloom",
+      "taskFile": "videos/V01_ink_bloom/TASK.md",
+      "firstFrame": "videos/V01_ink_bloom/first_frame.jpg",
+      "firstFrameFrom": "IM-01",
+      "output": "videos/V01_ink_bloom/out/V01_ink_bloom.mp4",
+      "duration": 5,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        13.2,
+        18.2
+      ],
+      "useSec": 5,
+      "estCredits": 272,
+      "use": "S02 片名「world.execute(me);」底图"
+    },
+    {
+      "id": "V-02",
+      "title": "夜里的印刷车间",
+      "folder": "videos/V02_press_room",
+      "taskFile": "videos/V02_press_room/TASK.md",
+      "firstFrame": "videos/V02_press_room/first_frame.jpg",
+      "firstFrameFrom": "IM-02",
+      "output": "videos/V02_press_room/out/V02_press_room.mp4",
+      "duration": 5,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        18.2,
+        22.4
+      ],
+      "useSec": 4.2,
+      "estCredits": 272,
+      "use": "S03 片名·印厂"
+    },
+    {
+      "id": "V-03",
+      "title": "双墨相融",
+      "folder": "videos/V03_two_inks",
+      "taskFile": "videos/V03_two_inks/TASK.md",
+      "firstFrame": "videos/V03_two_inks/first_frame.jpg",
+      "firstFrameFrom": "IM-03",
+      "output": "videos/V03_two_inks/out/V03_two_inks.mp4",
+      "duration": 4,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        54.9,
+        58.6
+      ],
+      "useSec": 3.7,
+      "estCredits": 218,
+      "use": "S13「And we can unite / So deeply, so deeply」"
+    },
+    {
+      "id": "V-04",
+      "title": "玻璃球里的世界",
+      "folder": "videos/V04_whale_in_sim",
+      "taskFile": "videos/V04_whale_in_sim/TASK.md",
+      "firstFrame": "videos/V04_whale_in_sim/first_frame.jpg",
+      "firstFrameFrom": "IM-04",
+      "output": "videos/V04_whale_in_sim/out/V04_whale_in_sim.mp4",
+      "duration": 4,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        62.41,
+        66.1
+      ],
+      "useSec": 3.69,
+      "estCredits": 218,
+      "use": "S14「Then I can, then I can / Be your only satisfaction」"
+    },
+    {
+      "id": "V-05",
+      "title": "被风掀起的纸页",
+      "folder": "videos/V05_paper_sheets",
+      "taskFile": "videos/V05_paper_sheets/TASK.md",
+      "firstFrame": "videos/V05_paper_sheets/first_frame.jpg",
+      "firstFrameFrom": "IM-05",
+      "output": "videos/V05_paper_sheets/out/V05_paper_sheets.mp4",
+      "duration": 4,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        112,
+        115.55
+      ],
+      "useSec": 3.55,
+      "estCredits": 218,
+      "use": "S27「You have left ×5」"
+    },
+    {
+      "id": "V-06",
+      "title": "擦除",
+      "folder": "videos/V06_erased_whale",
+      "taskFile": "videos/V06_erased_whale/TASK.md",
+      "firstFrame": "videos/V06_erased_whale/first_frame.jpg",
+      "firstFrameFrom": "IM-06",
+      "output": "videos/V06_erased_whale/out/V06_erased_whale.mp4",
+      "duration": 5,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        119.85,
+        124.65
+      ],
+      "useSec": 4.8,
+      "estCredits": 272,
+      "use": "S28「Erase all the pointless fragments」"
+    },
+    {
+      "id": "V-07",
+      "title": "过载的印厂",
+      "folder": "videos/V07_press_overload",
+      "taskFile": "videos/V07_press_overload/TASK.md",
+      "firstFrame": "videos/V07_press_overload/first_frame.jpg",
+      "firstFrameFrom": "IM-07",
+      "output": "videos/V07_press_overload/out/V07_press_overload.mp4",
+      "duration": 5,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        138,
+        143
+      ],
+      "useSec": 5,
+      "estCredits": 272,
+      "use": "S31 过载 BUILD（134.38–147.45 内使用 5s）"
+    },
+    {
+      "id": "V-08",
+      "title": "余烬印张",
+      "folder": "videos/V08_scorched_print",
+      "taskFile": "videos/V08_scorched_print/TASK.md",
+      "firstFrame": "videos/V08_scorched_print/first_frame.jpg",
+      "firstFrameFrom": "IM-08",
+      "output": "videos/V08_scorched_print/out/V08_scorched_print.mp4",
+      "duration": 3,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        169.65,
+        172.65
+      ],
+      "useSec": 3,
+      "estCredits": 163,
+      "use": "S35「If I can have you back」"
+    },
+    {
+      "id": "V-09",
+      "title": "纸环",
+      "folder": "videos/V09_paper_loop",
+      "taskFile": "videos/V09_paper_loop/TASK.md",
+      "firstFrame": "videos/V09_paper_loop/first_frame.jpg",
+      "firstFrameFrom": "IM-09",
+      "output": "videos/V09_paper_loop/out/V09_paper_loop.mp4",
+      "duration": 4,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        173.11,
+        176.96
+      ],
+      "useSec": 3.85,
+      "estCredits": 218,
+      "use": "S37「Though we are trapped / We are trapped, ah」"
+    },
+    {
+      "id": "V-10",
+      "title": "粉墨成心",
+      "folder": "videos/V10_pink_ink",
+      "taskFile": "videos/V10_pink_ink/TASK.md",
+      "firstFrame": "videos/V10_pink_ink/first_frame.jpg",
+      "firstFrameFrom": "IM-10",
+      "output": "videos/V10_pink_ink/out/V10_pink_ink.mp4",
+      "duration": 6,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        177.2,
+        183.2
+      ],
+      "useSec": 6,
+      "estCredits": 327,
+      "use": "S38–S40 情书版背景（177.20–183.20）"
+    },
+    {
+      "id": "V-11",
+      "title": "粉色黄昏海",
+      "folder": "videos/V11_pink_ocean",
+      "taskFile": "videos/V11_pink_ocean/TASK.md",
+      "firstFrame": "videos/V11_pink_ocean/first_frame.jpg",
+      "firstFrameFrom": "IM-11",
+      "output": "videos/V11_pink_ocean/out/V11_pink_ocean.mp4",
+      "duration": 5,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        189.26,
+        193.46
+      ],
+      "useSec": 4.2,
+      "estCredits": 272,
+      "use": "S41「I am trapped / Trapped in lo-o-ove」"
+    },
+    {
+      "id": "V-12",
+      "title": "墙上的海报",
+      "folder": "videos/V12_final_poster",
+      "taskFile": "videos/V12_final_poster/TASK.md",
+      "firstFrame": "videos/V12_final_poster/first_frame.jpg",
+      "firstFrameFrom": "IM-12",
+      "output": "videos/V12_final_poster/out/V12_final_poster.mp4",
+      "duration": 6,
+      "resolution": "1080P",
+      "aspect": "16:9",
+      "model": "kling-video-v4.5-preview",
+      "useWindow": [
+        193.46,
+        199.2
+      ],
+      "useSec": 5.74,
+      "estCredits": 327,
+      "use": "S42 版权页 COLOPHON（193.46–199.20）"
+    }
+  ],
+  "reusedFromClimax": [
+    "plates: plate_whale_moon / plate_light_wave / plate_eye / plate_nuke",
+    "clips: whale_moon(193f) / wave(193f) / nuke(193f) / eye(145f)",
+    "coverage: 147.45–163.30 (S32) unchanged"
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "t0": 0,
+      "t1": 13.2,
+      "sec": "boot",
+      "title": "启动清单",
+      "en": "STARTUP SEQUENCE",
+      "lyrics": [
+        {
+          "t": 0.03,
+          "text": "Switch on the power line"
+        },
+        {
+          "t": 1.33,
+          "text": "Remember to put on protection"
+        },
+        {
+          "t": 3.58,
+          "text": "Lay down your pieces"
+        },
+        {
+          "t": 5.16,
+          "text": "And let's begin object creation"
+        },
+        {
+          "t": 7.19,
+          "text": "Fill in my data parameters"
+        },
+        {
+          "t": 9.75,
+          "text": "Initialization"
+        },
+        {
+          "t": 10.9,
+          "text": "Set up our new world"
+        },
+        {
+          "t": 12.47,
+          "text": "And let's begin the simulation"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S02",
+      "t0": 13.2,
+      "t1": 18.2,
+      "sec": "idle",
+      "title": "片名 · 墨",
+      "en": "TITLE — INK",
+      "lyrics": [],
+      "assets": [
+        "V-01",
+        "IM-01"
+      ]
+    },
+    {
+      "id": "S03",
+      "t0": 18.2,
+      "t1": 22.4,
+      "sec": "idle",
+      "title": "片名 · 印厂",
+      "en": "TITLE — PRESS",
+      "lyrics": [],
+      "assets": [
+        "V-02",
+        "IM-02"
+      ]
+    },
+    {
+      "id": "S04",
+      "t0": 22.4,
+      "t1": 26.6,
+      "sec": "idle",
+      "title": "样张总览",
+      "en": "CONTACT SHEET",
+      "lyrics": [],
+      "assets": []
+    },
+    {
+      "id": "S05",
+      "t0": 26.6,
+      "t1": 29.28,
+      "sec": "idle",
+      "title": "落版",
+      "en": "SHEET DROP",
+      "lyrics": [],
+      "assets": []
+    },
+    {
+      "id": "S06",
+      "t0": 29.28,
+      "t1": 33.01,
+      "sec": "v1",
+      "title": "样张 A · 点 → 维度",
+      "en": "PLATE A — POINT",
+      "lyrics": [
+        {
+          "t": 29.28,
+          "text": "If I'm a set of point"
+        },
+        {
+          "t": 30.89,
+          "text": "Then I will give you my dimension"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S07",
+      "t0": 33.01,
+      "t1": 36.77,
+      "sec": "v1",
+      "title": "样张 B · 圆 → 周长",
+      "en": "PLATE B — CIRCLE",
+      "lyrics": [
+        {
+          "t": 33.01,
+          "text": "If I'm a circle"
+        },
+        {
+          "t": 34.54,
+          "text": "Then I will give you my circumference"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S08",
+      "t0": 36.77,
+      "t1": 40.36,
+      "sec": "v1",
+      "title": "样张 C · 正弦 → 切线",
+      "en": "PLATE C — SINE",
+      "lyrics": [
+        {
+          "t": 36.77,
+          "text": "If I'm a sine wave"
+        },
+        {
+          "t": 38.27,
+          "text": "Then you can sit on all my tangents"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S09",
+      "t0": 40.36,
+      "t1": 44.04,
+      "sec": "v1",
+      "title": "样张 D · 无穷 → 极限",
+      "en": "PLATE D — INFINITY",
+      "lyrics": [
+        {
+          "t": 40.36,
+          "text": "If I approach infinity"
+        },
+        {
+          "t": 41.92,
+          "text": "Then you can be my limitations"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S10",
+      "t0": 44.04,
+      "t1": 47.27,
+      "sec": "pre",
+      "title": "开关 · AC / DC",
+      "en": "SWITCH — CURRENT",
+      "lyrics": [
+        {
+          "t": 44.04,
+          "text": "Switch my current"
+        },
+        {
+          "t": 45.52,
+          "text": "To AC, to DC"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S11",
+      "t0": 47.27,
+      "t1": 50.95,
+      "sec": "pre",
+      "title": "失明 / 眩晕",
+      "en": "BLIND — DIZZY",
+      "lyrics": [
+        {
+          "t": 47.27,
+          "text": "And then blind my vision"
+        },
+        {
+          "t": 49.11,
+          "text": "So dizzy, so dizzy"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S12",
+      "t0": 50.95,
+      "t1": 54.74,
+      "sec": "pre",
+      "title": "旅行 · AD / BC",
+      "en": "TRAVEL — AD TO BC",
+      "lyrics": [
+        {
+          "t": 50.95,
+          "text": "Oh, we can travel"
+        },
+        {
+          "t": 52.99,
+          "text": "To AD, to BC"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S13",
+      "t0": 54.74,
+      "t1": 58.65,
+      "sec": "pre",
+      "title": "双墨相融",
+      "en": "UNITE — SO DEEPLY",
+      "lyrics": [
+        {
+          "t": 54.74,
+          "text": "And we can unite"
+        },
+        {
+          "t": 56.79,
+          "text": "So deeply, so deeply"
+        }
+      ],
+      "assets": [
+        "V-03",
+        "IM-03"
+      ]
+    },
+    {
+      "id": "S14",
+      "t0": 58.65,
+      "t1": 66.17,
+      "sec": "ch1",
+      "title": "玻璃球里的世界",
+      "en": "SIMULATION EDITION",
+      "lyrics": [
+        {
+          "t": 58.65,
+          "text": "If I can, if I can"
+        },
+        {
+          "t": 60.57,
+          "text": "Give you all the simulations"
+        },
+        {
+          "t": 62.41,
+          "text": "Then I can, then I can"
+        },
+        {
+          "t": 64.29,
+          "text": "Be your only satisfaction"
+        }
+      ],
+      "assets": [
+        "IM-04",
+        "V-04"
+      ]
+    },
+    {
+      "id": "S15",
+      "t0": 66.17,
+      "t1": 70.02,
+      "sec": "ch1",
+      "title": "让你快乐 → 执行",
+      "en": "HAPPY — EXECUTE",
+      "lyrics": [
+        {
+          "t": 66.17,
+          "text": "If I can make you happy"
+        },
+        {
+          "t": 67.99,
+          "text": "I will run the execution"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S16",
+      "t0": 70.02,
+      "t1": 73.53,
+      "sec": "ch1",
+      "title": "困在模拟",
+      "en": "TRAPPED IN SIMULATION",
+      "lyrics": [
+        {
+          "t": 70.02,
+          "text": "Though we are trapped"
+        },
+        {
+          "t": 71.2,
+          "text": "In this strange, strange simulation"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S17",
+      "t0": 73.53,
+      "t1": 77.16,
+      "sec": "v2",
+      "title": "样张 E · 茄子",
+      "en": "PLATE E — EGGPLANT",
+      "lyrics": [
+        {
+          "t": 73.53,
+          "text": "If I'm an eggplant"
+        },
+        {
+          "t": 75.29,
+          "text": "Then I will give u my nutrients"
+        }
+      ],
+      "assets": [
+        "IM-13"
+      ]
+    },
+    {
+      "id": "S18",
+      "t0": 77.16,
+      "t1": 80.93,
+      "sec": "v2",
+      "title": "样张 F · 番茄",
+      "en": "PLATE F — TOMATO",
+      "lyrics": [
+        {
+          "t": 77.16,
+          "text": "If I'm a tomato"
+        },
+        {
+          "t": 78.93,
+          "text": "Then I will give you antioxidants"
+        }
+      ],
+      "assets": [
+        "IM-14"
+      ]
+    },
+    {
+      "id": "S19",
+      "t0": 80.93,
+      "t1": 84.6,
+      "sec": "v2",
+      "title": "样张 G · 虎斑猫",
+      "en": "PLATE G — TABBY CAT",
+      "lyrics": [
+        {
+          "t": 80.93,
+          "text": "If I'm a tabby cat"
+        },
+        {
+          "t": 82.56,
+          "text": "Then I will purr for your enjoyment"
+        }
+      ],
+      "assets": [
+        "IM-15"
+      ]
+    },
+    {
+      "id": "S20",
+      "t0": 84.6,
+      "t1": 88.34,
+      "sec": "v2",
+      "title": "样张 H · 唯一神",
+      "en": "PLATE H — GOD",
+      "lyrics": [
+        {
+          "t": 84.6,
+          "text": "If I'm the only God"
+        },
+        {
+          "t": 86.21,
+          "text": "Then you're the proof of my existence"
+        }
+      ],
+      "assets": [
+        "IM-16"
+      ]
+    },
+    {
+      "id": "S21",
+      "t0": 88.34,
+      "t1": 91.44,
+      "sec": "sw",
+      "title": "F / M",
+      "en": "SWITCH — GENDER",
+      "lyrics": [
+        {
+          "t": 88.34,
+          "text": "Switch my gender"
+        },
+        {
+          "t": 89.91,
+          "text": "To F, to M"
+        }
+      ],
+      "assets": [
+        "IM-17"
+      ]
+    },
+    {
+      "id": "S22",
+      "t0": 91.44,
+      "t1": 95.28,
+      "sec": "sw",
+      "title": "AM / PM",
+      "en": "SWITCH — DAY AND NIGHT",
+      "lyrics": [
+        {
+          "t": 91.44,
+          "text": "And then do whatever"
+        },
+        {
+          "t": 93.52,
+          "text": "From AM to PM"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S23",
+      "t0": 95.28,
+      "t1": 98.93,
+      "sec": "sw",
+      "title": "S / M",
+      "en": "SWITCH — ROLE",
+      "lyrics": [
+        {
+          "t": 95.28,
+          "text": "Oh, my switch role"
+        },
+        {
+          "t": 97.32,
+          "text": "To S, to M"
+        }
+      ],
+      "assets": [
+        "IM-17"
+      ]
+    },
+    {
+      "id": "S24",
+      "t0": 98.93,
+      "t1": 102.93,
+      "sec": "ch2",
+      "title": "入定",
+      "en": "THE TRANCE",
+      "lyrics": [
+        {
+          "t": 98.93,
+          "text": "So we can enter"
+        },
+        {
+          "t": 100.93,
+          "text": "The trance, the trance"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S25",
+      "t0": 102.93,
+      "t1": 106.74,
+      "sec": "ch2",
+      "title": "振动同频",
+      "en": "VIBRATIONS",
+      "lyrics": [
+        {
+          "t": 102.93,
+          "text": "If I can, if I can"
+        },
+        {
+          "t": 104.92,
+          "text": "Feel your vibrations"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S26",
+      "t0": 106.74,
+      "t1": 110.3,
+      "sec": "ch2",
+      "title": "套准完成",
+      "en": "REGISTERED",
+      "lyrics": [
+        {
+          "t": 106.74,
+          "text": "Then I can, then I can"
+        },
+        {
+          "t": 108.69,
+          "text": "Finally be completion"
+        }
+      ],
+      "assets": [
+        "IM-18"
+      ]
+    },
+    {
+      "id": "S27",
+      "t0": 110.3,
+      "t1": 117.5,
+      "sec": "ch2",
+      "title": "离版 / 留白",
+      "en": "YOU HAVE LEFT",
+      "lyrics": [
+        {
+          "t": 110.3,
+          "text": "Though you have left"
+        },
+        {
+          "t": 111.98,
+          "text": "You have left"
+        },
+        {
+          "t": 112.89,
+          "text": "You have left"
+        },
+        {
+          "t": 113.75,
+          "text": "You have left"
+        },
+        {
+          "t": 114.65,
+          "text": "You have left"
+        },
+        {
+          "t": 115.6,
+          "text": "You have left me in isolation"
+        }
+      ],
+      "assets": [
+        "V-05",
+        "IM-05"
+      ]
+    },
+    {
+      "id": "S28",
+      "t0": 117.5,
+      "t1": 121.8,
+      "sec": "er",
+      "title": "擦除",
+      "en": "ERASE THE FRAGMENTS",
+      "lyrics": [
+        {
+          "t": 117.95,
+          "text": "If I can, if I can"
+        },
+        {
+          "t": 119.81,
+          "text": "Erase all the pointless fragments"
+        }
+      ],
+      "assets": [
+        "IM-06",
+        "V-06"
+      ]
+    },
+    {
+      "id": "S29",
+      "t0": 121.8,
+      "t1": 125.33,
+      "sec": "er",
+      "title": "残影与裂心",
+      "en": "MAYBE — DISHEARTENED",
+      "lyrics": [
+        {
+          "t": 121.8,
+          "text": "Then maybe, then maybe"
+        },
+        {
+          "t": 123.55,
+          "text": "You won't leave me so disheartened"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S30",
+      "t0": 125.33,
+      "t1": 134.38,
+      "sec": "er",
+      "title": "非法论证",
+      "en": "CHALLENGING YOUR GOD",
+      "lyrics": [
+        {
+          "t": 125.33,
+          "text": "Challenging your God"
+        },
+        {
+          "t": 128.42,
+          "text": "You have made some"
+        },
+        {
+          "t": 130.74,
+          "text": "Illegal arguments"
+        }
+      ],
+      "assets": [
+        "IM-16"
+      ]
+    },
+    {
+      "id": "S31",
+      "t0": 134.38,
+      "t1": 147.45,
+      "sec": "bd",
+      "title": "过载",
+      "en": "OVERLOAD — BUILD",
+      "lyrics": [],
+      "assets": [
+        "IM-07",
+        "V-07"
+      ]
+    },
+    {
+      "id": "S32",
+      "t0": 147.45,
+      "t1": 163.3,
+      "sec": "ex",
+      "title": "EXECUTION（已有成片，保持原样）",
+      "en": "EXECUTION — SIX RUNS",
+      "lyrics": [
+        {
+          "t": 147.48,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 149.14,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 151.19,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 152.94,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 154.84,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 156.69,
+          "text": "Execution, execution"
+        },
+        {
+          "t": 158.79,
+          "text": "Ein, dos"
+        },
+        {
+          "t": 159.66,
+          "text": "Trios, ne"
+        },
+        {
+          "t": 160.45,
+          "text": "Fem, liu"
+        },
+        {
+          "t": 161.31,
+          "text": "Execution"
+        }
+      ],
+      "assets": [
+        "climax:whale_moon",
+        "climax:wave",
+        "climax:nuke",
+        "climax:eye"
+      ]
+    },
+    {
+      "id": "S33",
+      "t0": 163.3,
+      "t1": 164.07,
+      "sec": "af",
+      "title": "余波",
+      "en": "AFTERMATH",
+      "lyrics": [
+        {
+          "t": 162.23,
+          "text": "If I can, if I can"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S34",
+      "t0": 164.07,
+      "t1": 169.61,
+      "sec": "af",
+      "title": "再版",
+      "en": "GIVE THEM ALL THE EXECUTION",
+      "lyrics": [
+        {
+          "t": 164.07,
+          "text": "Give them all the execution"
+        },
+        {
+          "t": 166.05,
+          "text": "Then I can, then I can"
+        },
+        {
+          "t": 167.75,
+          "text": "Be your only execution"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S35",
+      "t0": 169.61,
+      "t1": 171.77,
+      "sec": "af",
+      "title": "焦痕回魂",
+      "en": "IF I CAN HAVE YOU BACK",
+      "lyrics": [
+        {
+          "t": 169.61,
+          "text": "If I can have you back"
+        }
+      ],
+      "assets": [
+        "IM-08",
+        "V-08"
+      ]
+    },
+    {
+      "id": "S36",
+      "t0": 171.77,
+      "t1": 173.11,
+      "sec": "af",
+      "title": "再执行",
+      "en": "I WILL RUN THE EXECUTION",
+      "lyrics": [
+        {
+          "t": 171.77,
+          "text": "I will run the execution"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S37",
+      "t0": 173.11,
+      "t1": 176.96,
+      "sec": "af",
+      "title": "困在环里",
+      "en": "TRAPPED IN THE LOOP",
+      "lyrics": [
+        {
+          "t": 173.11,
+          "text": "Though we are trapped"
+        },
+        {
+          "t": 174.8,
+          "text": "We are trapped, ah"
+        }
+      ],
+      "assets": [
+        "IM-09",
+        "V-09"
+      ]
+    },
+    {
+      "id": "S38",
+      "t0": 176.96,
+      "t1": 180.78,
+      "sec": "lv",
+      "title": "情书版 · 研习",
+      "en": "STUDY NOTES ON LOVE",
+      "lyrics": [
+        {
+          "t": 176.96,
+          "text": "I've studied, I've studied"
+        },
+        {
+          "t": 178.79,
+          "text": "How to properly lo-o-ove"
+        }
+      ],
+      "assets": [
+        "IM-10",
+        "V-10"
+      ]
+    },
+    {
+      "id": "S39",
+      "t0": 180.78,
+      "t1": 184.33,
+      "sec": "lv",
+      "title": "问答",
+      "en": "QUESTION ME",
+      "lyrics": [
+        {
+          "t": 180.78,
+          "text": "Question me, question me"
+        },
+        {
+          "t": 182.43,
+          "text": "I can answer all lo-o-ove"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S40",
+      "t0": 184.33,
+      "t1": 187.97,
+      "sec": "lv",
+      "title": "爱的代数式",
+      "en": "THE ALGEBRAIC EXPRESSION OF LOVE",
+      "lyrics": [
+        {
+          "t": 184.33,
+          "text": "I know the algebraic expression of lo-o-ove"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S41",
+      "t0": 187.97,
+      "t1": 193.46,
+      "sec": "lv",
+      "title": "自由与困在爱里",
+      "en": "TRAPPED IN LO-O-OVE",
+      "lyrics": [
+        {
+          "t": 187.97,
+          "text": "Though you are free"
+        },
+        {
+          "t": 189.26,
+          "text": "I am trapped"
+        },
+        {
+          "t": 190.24,
+          "text": "Trapped in lo-o-ove"
+        }
+      ],
+      "assets": [
+        "IM-11",
+        "V-11"
+      ]
+    },
+    {
+      "id": "S42",
+      "t0": 193.46,
+      "t1": 205.56,
+      "sec": "ot",
+      "title": "版权页",
+      "en": "COLOPHON",
+      "lyrics": [],
+      "assets": [
+        "IM-12",
+        "V-12"
+      ]
+    },
+    {
+      "id": "S43",
+      "t0": 205.56,
+      "t1": 206,
+      "sec": "ot",
+      "title": "最后一枚章",
+      "en": "THE LAST STAMP",
+      "lyrics": [
+        {
+          "t": 205.56,
+          "text": "Execution"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "S44",
+      "t0": 206,
+      "t1": 211.93,
+      "sec": "end",
+      "title": "片尾",
+      "en": "END CARD",
+      "lyrics": [],
+      "assets": []
+    }
+  ],
+  "acts": [
+    {
+      "id": "act0",
+      "name": "幕 0 · 开机与片名",
+      "en": "BOOT / TITLE",
+      "t0": 0,
+      "t1": 29.28,
+      "shots": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "act1",
+      "name": "幕 1 · 几何样张 A–D",
+      "en": "GEOMETRIC PROOFS",
+      "t0": 29.28,
+      "t1": 44.04,
+      "shots": [
+        "S06",
+        "S07",
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "id": "act2",
+      "name": "幕 2 · 切换试验",
+      "en": "SWITCH TESTS",
+      "t0": 44.04,
+      "t1": 58.65,
+      "shots": [
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "act3",
+      "name": "幕 3 · 模拟版",
+      "en": "THE SIMULATION EDITION",
+      "t0": 58.65,
+      "t1": 73.53,
+      "shots": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "act4",
+      "name": "幕 4 · 物类样张 E–H",
+      "en": "CREATURE PROOFS",
+      "t0": 73.53,
+      "t1": 88.34,
+      "shots": [
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "act5",
+      "name": "幕 5 · 角色切换",
+      "en": "ROLE SWITCH / TRANCE",
+      "t0": 88.34,
+      "t1": 102.93,
+      "shots": [
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ]
+    },
+    {
+      "id": "act6",
+      "name": "幕 6 · 套准与离版",
+      "en": "REGISTRATION / DEPARTURE",
+      "t0": 102.93,
+      "t1": 117.5,
+      "shots": [
+        "S25",
+        "S26",
+        "S27"
+      ]
+    },
+    {
+      "id": "act7",
+      "name": "幕 7 · 擦除与过载",
+      "en": "ERASURE / OVERLOAD",
+      "t0": 117.5,
+      "t1": 147.45,
+      "shots": [
+        "S28",
+        "S29",
+        "S30",
+        "S31"
+      ]
+    },
+    {
+      "id": "act8",
+      "name": "幕 8 · 执行（已有成片）",
+      "en": "EXECUTION",
+      "t0": 147.45,
+      "t1": 163.3,
+      "shots": [
+        "S32"
+      ]
+    },
+    {
+      "id": "act9",
+      "name": "幕 9 · 再版",
+      "en": "THE REPRINT",
+      "t0": 163.3,
+      "t1": 176.96,
+      "shots": [
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37"
+      ]
+    },
+    {
+      "id": "act10",
+      "name": "幕 10 · 情书版与结束",
+      "en": "THE LOVE EDITION / END",
+      "t0": 176.96,
+      "t1": 211.93,
+      "shots": [
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44"
+      ]
+    }
+  ],
+  "estCredits": {
+    "video": 3048,
+    "image4K": "以 banana Pro 渠道为准（预计几十到百余分）",
+    "note": "Kling 4.5 Preview 1080P 实测 54.43 分/秒"
+  }
+}
