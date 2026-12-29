@@ -141,9 +141,10 @@ node tools/prep_seq.mjs              # ① 从 assets/videos/*.mp4 拆 24fps 帧
 # ②（可选）原曲：仓库不含音乐。要用自己的音频构建带歌版本，放到 ./song.mp3 或设置 SONG：
 # export SONG="/path/to/your-copy-of-song.mp3"
 
-bash src/climax/render_all.sh        # ③ 高潮段 S32：3 段并行，约 1.5–2 分钟 → out/climax/climax_1080p60.mp4
-bash src/film/render/render_all.sh   # ④ 正片：4 段并行 + 拼接重编码（12 线程约 10–12 分钟渲染 + 编码）→ out/film/film_v6_1080p60.mp4
-bash tools/build_final.sh --share    # ⑤ 页面渲染 + 最终拼接（+ crf23 分享版）→ out/final/film_final_1080p60.mp4 / film_final_share.mp4
+bash src/climax/render_all.sh        # ③ 高潮段 S32：3 段并行，约 1.5 分钟 → out/climax/climax_1080p60.mp4
+bash src/film/render/render_all.sh   # ④ 正片：4 段并行 + 拼接重编码，约 15–30 分钟 → out/film/film_v6_1080p60.mp4
+bash tools/build_final.sh --share    # ⑤ 页面渲染 + 最终拼接（+ crf23 分享版），约 10–20 分钟 → out/final/film_final_1080p60.mp4 / film_final_share.mp4
+#   本机实测（2026-12-29，12 线程 / 32GB，机器偏忙）：prep_seq 33s · climax 1m30s · 正片 28m31s（4 段 9–13 分钟 + 编码约 15 分钟）· build_final 13m07s（页面 2m03s + 编码约 10 分钟）
 ```
 
 - **没有 `song.mp3` 时**：③④⑤ 全部可跑，输出**无声版**（`build_final.sh` 会补一条静音 AAC 音轨，时长结构不变）。
