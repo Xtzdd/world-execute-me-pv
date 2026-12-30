@@ -53,12 +53,12 @@ done
 [ -n "$IN" ] && [ -n "$OUT" ] || usage 2
 [ -f "$IN" ] || { echo "找不到输入视频: $IN" >&2; exit 2; }
 ESR="$HERE/realesrgan/realesrgan-ncnn-vulkan.exe"
-[ -f "$ESR" ] || { echo "找不到 $ESR；请确认 pv/upscale/realesrgan/ 已解压" >&2; exit 2; }
+[ -f "$ESR" ] || { echo "找不到 $ESR —— 请把 Real-ESRGAN (ncnn-vulkan, Windows) 解压到 tools/upscale/realesrgan/，见 tools/upscale/README.md" >&2; exit 2; }
 
-# ffmpeg：优先环境变量，其次 pv/node_modules/ffmpeg-static
+# ffmpeg：优先环境变量，其次 node_modules/ffmpeg-static（仓库根 / 上级目录均可）
 FF="${FFMPEG:-}"
 if [ -z "$FF" ]; then
-  FF="$( (cd "$HERE/.." && node -e "console.log(require('ffmpeg-static'))" 2>/dev/null) || true )"
+  FF="$( (cd "$HERE/.." && node -e "console.log(require('ffmpeg-static'))" 2>/dev/null) || (cd "$HERE/../.." && node -e "console.log(require('ffmpeg-static'))" 2>/dev/null) || true )"
 fi
 [ -n "$FF" ] && [ -f "$FF" ] || { echo "找不到 ffmpeg（可设 FFMPEG=... 环境变量）" >&2; exit 2; }
 
@@ -72,21 +72,38 @@ if [ -n "$END" ]; then nodecmp "$END > $START" || { echo "--to 必须大于 --fr
 OUT_DIR="$(dirname "$OUT")"; mkdir -p "$OUT_DIR"
 BASE="$(basename "${IN%.*}")_$(basename "${OUT%.*}")"
 WORK="$HERE/_work/$BASE"
-if [ "$RESUME" -eq 1 ] && [ -s "$WORK/state.txt" ]; then
-  :   # 续跑：保留已完成的批
-else
-  rm -rf "$WORK"
-fi
-mkdir -p "$WORK"
-
-ONEFPS_DUR="$(nodecalc "1 / $FPS")"
-CHUNK_DUR="$(nodecalc "$CHUNK / $FPS")"
 echo "▶ 输入: $IN"
 echo "▶ 输出: $OUT  (${FPS}fps, model=$MODEL, scale=${SCALE}x, gpu=$GPU, tile=$TILE, chunk=$CHUNK 帧)"
 echo "▶ 工作目录: $WORK"
 
+# ── 工作目录与续跑状态 ──────────────────────────────────────────────────────
+# in/ 与 out/ 两个帧目录全程复用：每批抽帧与超分都按同名文件覆盖写入（每批统一 CHUNK 帧，
+# 不足的末批用最后一帧补齐后再截掉输出），批与批之间不删除任何帧文件——避免大批量删除被
+# 环境的安全保护拦截，也省掉每批重删/重建的 IO。每完成一批立即落盘 part_NNN.mp4，并把
+# 「批号 结束时刻s 帧数 文件名」追加到 state.txt。
+if [ "$RESUME" -eq 1 ] && [ -s "$WORK/state.txt" ]; then
+  :   # 续跑：保留 state.txt、已完成 part 与 in/out 帧（新帧会覆盖旧帧）
+else
+  rm -f "$WORK"/state.txt "$WORK"/list.txt "$WORK"/total.txt 2>/dev/null || true
+  if ls "$WORK"/part_*.mp4 >/dev/null 2>&1; then
+    mkdir -p "$WORK/stale"; mv -f "$WORK"/part_*.mp4 "$WORK/stale/" 2>/dev/null || true
+  fi
+fi
+mkdir -p "$WORK/in" "$WORK/out"
+
+# 总帧数（按视频包精确清点，几秒；首次探测后缓存）
+if [ -s "$WORK/total.txt" ]; then TF="$(cat "$WORK/total.txt")"; else
+  TF="$("$FF" -hide_banner -loglevel error -i "$IN" -map 0:v:0 -c copy -f framecrc - 2>/dev/null | grep -c '^0,' || true)"
+  if ! [ "${TF:-0}" -gt 0 ] 2>/dev/null; then echo "无法读取输入总帧数" >&2; exit 2; fi
+  echo "$TF" > "$WORK/total.txt"
+fi
+SF="$(node -e "console.log(Math.round($START*$FPS))")"
+if [ -n "$END" ]; then EF="$(node -e "console.log(Math.round($END*$FPS))")"; else EF="$TF"; fi
+[ "$EF" -le "$TF" ] || EF="$TF"
+GOAL=$(( EF - SF ))
+[ "$GOAL" -gt 0 ] || { echo "--from/--to 范围内没有帧" >&2; exit 2; }
+
 T="$START"; PART=0; TOTAL=0; PARTS=()
-# 续跑：从 state.txt 恢复已完成批（每行：批号 结束时刻s 帧数 文件名）
 if [ "$RESUME" -eq 1 ] && [ -s "$WORK/state.txt" ]; then
   while read -r p t n f; do
     [ -f "$WORK/$f" ] || { echo "续跑状态损坏：缺 $f，请去掉 --resume 重新开始" >&2; exit 2; }
@@ -94,38 +111,46 @@ if [ "$RESUME" -eq 1 ] && [ -s "$WORK/state.txt" ]; then
   done < "$WORK/state.txt"
   echo "▶ 续跑：已完成 $PART 批 / $TOTAL 帧，从 t=${T}s 继续"
 fi
+if [ "$TOTAL" -gt "$GOAL" ]; then echo "状态里已完成 $TOTAL 帧，超过本次目标 $GOAL 帧：请去掉 --resume 重新开始" >&2; exit 2; fi
 
 trap 'echo; echo "⏸ 已中断：已完成 $(grep -c . "$WORK/state.txt" 2>/dev/null || echo 0) 批（${TOTAL} 帧）。重新运行同一条命令并加 --resume 即可从断点继续。" >&2; exit 130' INT TERM
 
-while :; do
-  if [ -n "$END" ]; then
-    nodecmp "$END - $T > 0.0005" || break
-    DUR="$(nodecalc "Math.min($CHUNK_DUR, $END - $T)")"
-  else
-    DUR="$CHUNK_DUR"
-  fi
+echo "▶ 目标: 帧 $((SF + 1))–$EF，共 $GOAL 帧（已完成 $TOTAL 帧）"
 
-  rm -rf "$WORK/in" "$WORK/out"; mkdir -p "$WORK/in" "$WORK/out"
-  # 抽帧到 PNG（无损）；-ss/-t 放输入侧需要放 -i 之前；帧名从 0 起
-  "$FF" -y -hide_banner -loglevel error -ss "$T" -i "$IN" -t "$DUR" \
-        -fps_mode passthrough -start_number 0 "$WORK/in/f_%05d.png"
-  N="$(ls "$WORK/in" | wc -l | tr -d ' ')"
-  if [ "$N" -eq 0 ]; then break; fi
-
+while [ "$TOTAL" -lt "$GOAL" ]; do
+  N="$CHUNK"; REM=$(( GOAL - TOTAL )); [ "$REM" -lt "$N" ] && N="$REM"
+  T="$(nodecalc "$START + ($SF + $TOTAL) / $FPS")"
   echo "  ▸ 批 $PART: t=${T}s  frames=$N  开始超分..."
   T0="$(date +%s)"
+  touch "$WORK/.mark"; sleep 1
+
+  # 抽帧（PNG 无损；覆盖写入 in/ 中的同名文件）
+  "$FF" -y -hide_banner -loglevel error -ss "$T" -i "$IN" -frames:v "$N" \
+        -fps_mode passthrough -start_number 0 "$WORK/in/f_%05d.png"
+  NIN="$(find "$WORK/in" -maxdepth 1 -name 'f_*.png' -newer "$WORK/.mark" | wc -l | tr -d ' ')"
+  [ "$NIN" -eq "$N" ] || { echo "抽帧数不符: 期望 $N 实得 $NIN (t=$T)" >&2; exit 1; }
+  # 末批不足 CHUNK 帧：用最后一帧补齐，让超分目录始终满 CHUNK 帧（多出来的输出不参与编码）
+  if [ "$N" -lt "$CHUNK" ]; then
+    LASTF="$WORK/in/$(printf 'f_%05d.png' $((N - 1)))"
+    k=$N; while [ "$k" -lt "$CHUNK" ]; do cp -f "$LASTF" "$WORK/in/$(printf 'f_%05d.png' "$k")"; k=$((k + 1)); done
+  fi
+  NALL="$(ls "$WORK/in" | grep -c '\.png$' || true)"
+  if [ "$NALL" -ne "$CHUNK" ]; then
+    echo "in/ 里帧数($NALL)与 --chunk($CHUNK)不一致：多半是上次用了不同的 --chunk；请手动删除 $WORK 后重跑" >&2; exit 2
+  fi
+
   "$ESR" -i "$WORK/in" -o "$WORK/out" -s "$SCALE" -n "$MODEL" \
          -t "$TILE" -g "$GPU" -j "$JOBS" -f png >"$WORK/esr.log" 2>&1 || {
            echo "Real-ESRGAN 失败，日志末尾："; tail -5 "$WORK/esr.log"; exit 1; }
-  N2="$(ls "$WORK/out" | wc -l | tr -d ' ')"
-  if [ "$N2" -ne "$N" ]; then echo "帧数不一致: in=$N out=$N2" >&2; exit 1; fi
+  NOUT="$(find "$WORK/out" -maxdepth 1 -name 'f_*.png' -newer "$WORK/.mark" | wc -l | tr -d ' ')"
+  if [ "$NOUT" -ne "$CHUNK" ]; then echo "超分输出帧数不符: 期望 $CHUNK 实得 $NOUT" >&2; exit 1; fi
 
   P="$WORK/part_$(printf '%03d' "$PART").mp4"
   "$FF" -y -hide_banner -loglevel error -framerate "$FPS" -start_number 0 \
-        -i "$WORK/out/f_%05d.png" \
+        -i "$WORK/out/f_%05d.png" -frames:v "$N" \
         -c:v libx264 -preset "$PRESET" -crf "$CRF" -pix_fmt yuv420p -movflags +faststart "$P"
   T1="$(date +%s)"
-  echo "  ✓ 批 $PART 完成: $N 帧, $(( T1 - T0 ))s, 约 $(nodecalc "$N / Math.max(1, $T1 - $T0)") 帧/秒"
+  echo "  ✓ 批 $PART 完成: $N 帧, $(( T1 - T0 ))s, 约 $(nodecalc "$N / Math.max(1, $((T1 - T0)))") 帧/秒"
   NEWT="$(nodecalc "$T + $N / $FPS")"
   echo "$PART $NEWT $N $(basename "$P")" >>"$WORK/state.txt"
   PARTS+=("$P"); TOTAL=$((TOTAL + N)); PART=$((PART + 1)); T="$NEWT"
@@ -143,5 +168,14 @@ echo "▶ 拼接 ${#PARTS[@]} 批（共 $TOTAL 帧 / ${TOTAL_DUR}s）并合回�
       -map 0:v:0 -map 1:a:0? \
       -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$OUT"
 
-if [ "$KEEP" -ne 1 ]; then rm -rf "$WORK"; fi
 echo "✅ 完成: $OUT  (${TOTAL} 帧, ${TOTAL_DUR}s, 3840×2160 若源 1920×1080)"
+
+if [ "$KEEP" -ne 1 ]; then
+  # 清理临时目录。若环境把 rm 包装成批量删除保护（type -t rm == function），不一次性删除几百个帧文件，
+  # 只提示位置，由用户手动删除（避免触发确认而打断脚本）。
+  if [ "$(type -t rm 2>/dev/null || true)" = "function" ]; then
+    echo "ℹ️  检测到批量删除保护，跳过自动清理。临时帧目录保留在: $WORK （可手动删除）"
+  else
+    rm -rf "$WORK"
+  fi
+fi
