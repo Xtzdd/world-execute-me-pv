@@ -232,8 +232,7 @@ node src/film/render/render.mjs --from 187.9 --to 189.4 --fps 60 --q 92 --out de
 bash tools/upscale/upscale4k.sh -i out/final/film_final_1080p60.mp4 -o out/final/film_final_4k.mp4 --chunk 450
 ```
 
-本机参考（RTX 2080 Max-Q 8GB，2026-12 实测）：纯超分 0.58 s/帧、端到端 0.87 s/帧（slow / crf16）→
-14,031 帧约 **3.3–3.5 小时**；`--preset medium` 约 3 小时。超分是“增强/重建”，极小字与细网点会比原生 4K 更“硬”。
+本机参考（RTX 2080 Max-Q 8GB 实测）：`--chunk 300 --preset medium` 每批约 3.7–4.2 分钟（含抽帧与编码），14,031 帧 47 批合计约 **3 小时 05 分**（分多次 `--resume` 跑完亦同）；产出 3840×2160@60fps、3:53.85、998 MB（H.264 ≈33.9 Mbps + AAC 235k），全片解码 0 错误。超分是“增强/重建”，极小字与细网点会比原生 4K 更“硬”。
 
 ---
 

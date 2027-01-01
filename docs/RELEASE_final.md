@@ -32,7 +32,7 @@
 node film/render/render.mjs --page film/render/pages.html --from 0 --to 21.9 --fps 60 --q 94 --out _pages_v63.mp4
 # 2) 拼接（顺序：警示 204 帧 + 正片 + 声明页 1110 帧），见 REVIEW_v6.md §21 的 ffmpeg 命令；页面源码 render/src/pages.js
 # 3) 分享版：ffmpeg -i film_final_1080p60.mp4 -c:v libx264 -preset medium -crf 23 -profile:v high -level 4.2 -g 120 -pix_fmt yuv420p -c:a copy -movflags +faststart film_final_share.mp4
-# 4) 4K 超分（未跑）：bash pv/upscale/upscale4k.sh -i ../film/out/film_final_1080p60.mp4 -o out/film_final_4k.mp4 --chunk 450
+# 4) 4K 超分：bash tools/upscale/upscale4k.sh -i out/final/film_final_1080p60.mp4 -o out/final/film_final_4k.mp4 --chunk 300 --preset medium --resume
 ```
 
 ## 校验
@@ -44,4 +44,4 @@ node film/render/render.mjs --page film/render/pages.html --from 0 --to 21.9 --f
 ## 已知事项
 - 片尾声明页为静音（无新增音效）；如需"纸张轻响/盖章"环境音可后续加。
 - 声明页写定的图像模型口径：Nano Banana 3（主素材与追加图）+ MiniMax H3 Image（高潮段 5 张底图）；视频模型 Kling 4.5 Preview（21 段）；主策划 DeepSeek-V4.1-Flash-1214。
-- 4K 超分未跑：预计 3.3–3.5 小时（RTX 2080 Max-Q 8GB 实测 0.87s/帧端到端），D 盘余约 26 GB。
+- 4K 超分已完成（2027-01-01，本机 RTX 2080 Max-Q 8GB）：3840×2160 @60fps、14,031 帧、3:53.85、998 MB（H.264 crf16 medium ≈33.9 Mbps + AAC 235k），全片解码 0 错误；47 批 × 300 帧，纯渲染合计约 3 小时 05 分（全程可 `--resume` 续跑）。成品不入库。
